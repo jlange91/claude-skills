@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx ruff check .
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Run tests for every plugin
+        run: |
+          for d in plugins/*/tests; do
+            uv run --with pytest --with "yt-dlp[default]" pytest -q "$d"
+          done
+
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Validate marketplace and plugins
+        run: |
+          claude plugin validate --strict .
+          for p in plugins/*/; do claude plugin validate --strict "$p"; done
+      - name: Versions agree between plugin.json and marketplace.json
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          market = {p["name"]: p.get("version") for p in json.load(open(".claude-plugin/marketplace.json"))["plugins"]}
+          bad = []
+          for f in pathlib.Path("plugins").glob("*/.claude-plugin/plugin.json"):
+              m = json.load(open(f))
+              if market.get(m["name"]) != m.get("version"):
+                  bad.append(f"{m['name']}: plugin.json {m.get('version')} vs marketplace {market.get(m['name'])}")
+          print("\n".join(bad) or "ok"); sys.exit(1 if bad else 0)
+          PY

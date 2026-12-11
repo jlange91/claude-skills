@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-skills",
+  "owner": {
+    "name": "jlange91",
+    "url": "https://github.com/jlange91"
+  },
+  "description": "Practical skills for Claude Code and other agents that run locally, with no API keys.",
+  "plugins": [
+    {
+      "name": "youtube-transcript",
+      "source": "./plugins/youtube-transcript",
+      "description": "Transcribe YouTube, Vimeo, X or TikTok videos to timestamped Markdown: the video's subtitles when they are good, local Whisper otherwise. No API key.",
+      "version": "1.0.0",
+      "author": { "name": "jlange91", "url": "https://github.com/jlange91" },
+      "homepage": "https://github.com/jlange91/claude-skills/tree/main/plugins/youtube-transcript",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["youtube", "transcript", "whisper", "yt-dlp", "subtitles", "summary"]
+    }
+  ]
+}

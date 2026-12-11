@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "youtube-transcript",
+  "version": "1.0.0",
+  "description": "Transcribe YouTube, Vimeo, X or TikTok videos to timestamped Markdown: the video's subtitles when they are good, local Whisper otherwise. No API key.",
+  "author": { "name": "jlange91", "url": "https://github.com/jlange91" },
+  "homepage": "https://github.com/jlange91/claude-skills/tree/main/plugins/youtube-transcript",
+  "repository": "https://github.com/jlange91/claude-skills",
+  "license": "MIT",
+  "keywords": ["youtube", "transcript", "whisper", "yt-dlp", "subtitles", "summary"]
+}
