@@ -136,3 +136,15 @@ def test_render_markdown():
     assert "# Talk" in md and "**Duration**: 02:05" in md
     assert "**[01:02](https://www.youtube.com/watch?v=x&t=62s)** Hi." in md
     assert "Hi.\n" in tr.render_markdown(info, "u", "s", [(62, "Hi.")], timestamps=False)
+
+
+def test_clean_subs_preserves_legitimate_parentheticals():
+    segs = [
+        (0, "Published in (2019) about (GPT-4), (API), (Python), and (optional) flags (see below)."),
+        (1, "(Laughter) and (applause) with (upbeat music) should be removed."),
+    ]
+    cleaned = tr.clean_subs(segs)
+    assert cleaned == [
+        (0, "Published in (2019) about (GPT-4), (API), (Python), and (optional) flags (see below)."),
+        (1, "and with should be removed."),
+    ]
