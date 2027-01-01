@@ -125,7 +125,17 @@ def parse_json3(path: Path) -> list[tuple[float, str]]:
     return segs
 
 
-TAG_RE = re.compile(r"\[[^\]]{1,30}\]|\([^)]{1,20}\)|♪+")
+_SOUND_WORDS = (
+    r"laughter|laughs|laughing|applause|clapping|music|inaudible|silence|"
+    r"cheering|gasps?|sighs?|coughs?|background noise|risas|aplausos|música|"
+    r"musica|inaudible|silencio"
+)
+TAG_RE = re.compile(
+    r"\[[^\]]{1,30}\]|\((?:"
+    + _SOUND_WORDS
+    + r")\)|♪+",
+    re.IGNORECASE,
+)
 
 
 def subtitle_quality(segs: list[tuple[float, str]]) -> tuple[bool, str]:

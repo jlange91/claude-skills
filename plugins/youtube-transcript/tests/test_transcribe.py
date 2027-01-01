@@ -98,6 +98,11 @@ def test_clean_subs_strips_tags():
     assert tr.clean_subs([(0, "[Music]"), (1, "Hello  (applause) there ♪♪")]) == [(1, "Hello there")]
 
 
+def test_clean_subs_keeps_legitimate_parentheses():
+    segs = [(0, "It shipped (2019) with (GPT-4) inside (see below). (Laughter)")]
+    assert tr.clean_subs(segs) == [(0, "It shipped (2019) with (GPT-4) inside (see below).")]
+
+
 # ---------- vocabulary ----------
 
 def test_apply_vocab_fixes_near_misses():
